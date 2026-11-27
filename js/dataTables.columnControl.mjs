@@ -6,7 +6,7 @@
  * All other copyright (c) for Lucide are held by Lucide Contributors 2022.
  */
 
-import DataTable, { Dom, Api } from 'datatables.net';
+import DataTable, { Dom, util, Api } from 'datatables.net';
 
 function createElement(type, classes = [], text = null, children = []) {
     let el = document.createElement(type);
@@ -1688,6 +1688,7 @@ class SearchInput {
         };
         let dom = this._dom;
         let originalIdx = idx;
+        let searchDelay = dt.settings()[0].searchDelay;
         dom.input.setAttribute('type', 'text');
         dom.container.append(dom.title, dom.inputs);
         dom.inputs.append(dom.typeIcon, dom.select, dom.searchIcon, dom.clear, dom.input);
@@ -1702,6 +1703,13 @@ class SearchInput {
         let clearClick = () => {
             this.clear();
         };
+        // When searchDelay is specified on the main table, we can enact it here
+        // as well. Note that it is only on the text area input, not the select
+        // as we want debounce to happen on text input only, while select input
+        // is slower for the end user, so it can just be enacted immediately.
+        if (searchDelay) {
+            inputInput = util.debounce(inputInput, searchDelay);
+        }
         dom.input.addEventListener('input', inputInput);
         dom.select.addEventListener('input', selectInput);
         dom.clear.addEventListener('click', clearClick);
