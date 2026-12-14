@@ -222,9 +222,11 @@ const dropdownContent = {
         content: [],
         icon: 'menu',
         iconActive: '',
-        text: 'More...'
+        text: null,
+        textDefault: 'More...'
     },
     init(config) {
+        var _a, _b;
         let dt = this.dt();
         let dropdown = createElement('div', dropdownContent.classes.container, '', [
             createElement('div', dropdownContent.classes.liner)
@@ -236,7 +238,7 @@ const dropdownContent = {
             btn.element().setAttribute('aria-expanded', 'false');
         };
         dropdown.setAttribute('role', 'dialog');
-        dropdown.setAttribute('aria-label', dt.i18n('columnControl.dropdown', config.text));
+        dropdown.setAttribute('aria-label', (_a = config.text) !== null && _a !== void 0 ? _a : dt.i18n('columnControl.dropdown', config.textDefault));
         if (config.dropdownClass) {
             addClass(dropdown, config.dropdownClass.split(' '));
         }
@@ -250,7 +252,7 @@ const dropdownContent = {
         // A liner element allows more styling options, so the contents go inside this
         let liner = dropdown.childNodes[0];
         let btn = new Button(dt, this)
-            .text(dt.i18n('columnControl.dropdown', config.text))
+            .text((_b = config.text) !== null && _b !== void 0 ? _b : dt.i18n('columnControl.dropdown', config.textDefault))
             .icon(config.icon, config.iconActive)
             .className(config.className)
             .dropdownDisplay(liner)
@@ -856,15 +858,17 @@ var colVis = {
         columns: '',
         search: false,
         select: false,
-        title: 'Column visibility'
+        title: null,
+        titleDefault: 'Column visibility'
     },
     init(config) {
+        var _a;
         let dt = this.dt();
         let checkList = new CheckList(dt, this, {
             search: config.search,
             select: config.select
         })
-            .title(dt.i18n('columnControl.colVis', config.title))
+            .title((_a = config.title) !== null && _a !== void 0 ? _a : dt.i18n('columnControl.colVis', config.titleDefault))
             .handler((e, btn, buttons) => {
             if (btn) {
                 btn.active(!btn.active());
@@ -916,15 +920,18 @@ var colVisDropdown = {
         columns: '',
         search: false,
         select: false,
-        text: 'Column visibility',
-        title: 'Column visibility'
+        text: null,
+        textDefault: 'Column visibility',
+        title: null,
+        titleDefault: 'Column visibility'
     },
     extend(config) {
+        var _a;
         let dt = this.dt();
         return {
             extend: 'dropdown',
             icon: 'columns',
-            text: dt.i18n('columnControl.colVisDropdown', config.text),
+            text: (_a = config.text) !== null && _a !== void 0 ? _a : dt.i18n('columnControl.colVisDropdown', config.textDefault),
             content: [
                 Object.assign(config, {
                     extend: 'colVis'
@@ -1020,19 +1027,21 @@ var order = {
         iconDesc: 'orderDesc',
         iconNone: 'orderNone',
         statusOnly: false,
-        text: 'Toggle ordering'
+        text: null,
+        textDefault: 'Toggle ordering'
     },
     init(config) {
+        var _a;
         let dt = this.dt();
         let btn = new Button(dt, this)
-            .text(dt.i18n('columnControl.order', config.text))
+            .text((_a = config.text) !== null && _a !== void 0 ? _a : dt.i18n('columnControl.order', config.textDefault))
             .icon('orderAsc')
             .className(config.className);
         if (!config.statusOnly) {
             dt.order.listener(btn.element(), () => [this.idx()], () => { });
         }
         dt.on('order', (e, s, order) => {
-            let found = order.find((o) => o.col === this.idx());
+            let found = order.find(o => o.col === this.idx());
             if (!found) {
                 btn.active(false).icon(config.iconNone);
             }
@@ -1051,12 +1060,14 @@ var orderAddAsc = {
     defaults: {
         className: 'orderAddAsc',
         icon: 'orderAddAsc',
-        text: 'Add Sort Ascending'
+        text: null,
+        textDefault: 'Add Sort Ascending'
     },
     init(config) {
+        var _a;
         let dt = this.dt();
         let btn = new Button(dt, this)
-            .text(dt.i18n('columnControl.orderAddAsc', config.text))
+            .text((_a = config.text) !== null && _a !== void 0 ? _a : dt.i18n('columnControl.orderAddAsc', config.textDefault))
             .icon(config.icon)
             .className(config.className)
             .handler(() => {
@@ -1065,7 +1076,7 @@ var orderAddAsc = {
             dt.draw();
         });
         dt.on('order', (e, s, order) => {
-            let found = order.some((o) => o.col === this.idx());
+            let found = order.some(o => o.col === this.idx());
             btn.enable(!found);
         });
         return btn.element();
@@ -1076,12 +1087,14 @@ var orderAddDesc = {
     defaults: {
         className: 'orderAddDesc',
         icon: 'orderAddDesc',
-        text: 'Add Sort Descending'
+        text: null,
+        textDefault: 'Add Sort Descending'
     },
     init(config) {
+        var _a;
         let dt = this.dt();
         let btn = new Button(dt, this)
-            .text(dt.i18n('columnControl.orderAddDesc', config.text))
+            .text((_a = config.text) !== null && _a !== void 0 ? _a : dt.i18n('columnControl.orderAddDesc', config.textDefault))
             .icon(config.icon)
             .className(config.className)
             .handler(() => {
@@ -1090,7 +1103,7 @@ var orderAddDesc = {
             dt.draw();
         });
         dt.on('order', (e, s, order) => {
-            let found = order.some((o) => o.col === this.idx());
+            let found = order.some(o => o.col === this.idx());
             btn.enable(!found);
         });
         return btn.element();
@@ -1101,12 +1114,14 @@ var orderAsc = {
     defaults: {
         className: 'orderAsc',
         icon: 'orderAsc',
-        text: 'Sort Ascending'
+        text: null,
+        textDefault: 'Sort Ascending'
     },
     init(config) {
+        var _a;
         let dt = this.dt();
         let btn = new Button(dt, this)
-            .text(dt.i18n('columnControl.orderAsc', config.text))
+            .text((_a = config.text) !== null && _a !== void 0 ? _a : dt.i18n('columnControl.orderAsc', config.textDefault))
             .icon(config.icon)
             .className(config.className)
             .handler(() => {
@@ -1120,7 +1135,7 @@ var orderAsc = {
                 .draw();
         });
         dt.on('order', (e, s, order) => {
-            let found = order.some((o) => o.col === this.idx() && o.dir === 'asc');
+            let found = order.some(o => o.col === this.idx() && o.dir === 'asc');
             btn.active(found);
         });
         return btn.element();
@@ -1131,12 +1146,13 @@ var orderClear = {
     defaults: {
         className: 'orderClear',
         icon: 'orderClear',
-        text: 'Clear sort'
+        text: null
     },
     init(config) {
+        var _a;
         let dt = this.dt();
         let btn = new Button(dt, this)
-            .text(dt.i18n('columnControl.orderClear', config.text))
+            .text((_a = config.text) !== null && _a !== void 0 ? _a : dt.i18n('columnControl.orderClear', 'Clear sort'))
             .icon(config.icon)
             .className(config.className)
             .handler(() => {
@@ -1156,12 +1172,14 @@ var orderDesc = {
     defaults: {
         className: 'orderDesc',
         icon: 'orderDesc',
-        text: 'Sort Descending'
+        text: null,
+        textDefault: 'Sort Descending'
     },
     init(config) {
+        var _a;
         let dt = this.dt();
         let btn = new Button(dt, this)
-            .text(dt.i18n('columnControl.orderDesc', config.text))
+            .text((_a = config.text) !== null && _a !== void 0 ? _a : dt.i18n('columnControl.orderDesc', config.textDefault))
             .icon(config.icon)
             .className(config.className)
             .handler(() => {
@@ -1175,7 +1193,7 @@ var orderDesc = {
                 .draw();
         });
         dt.on('order', (e, s, order) => {
-            let found = order.some((o) => o.col === this.idx() && o.dir === 'desc');
+            let found = order.some(o => o.col === this.idx() && o.dir === 'desc');
             btn.active(found);
         });
         return btn.element();
@@ -1186,23 +1204,26 @@ var orderRemove = {
     defaults: {
         className: 'orderRemove',
         icon: 'orderRemove',
-        text: 'Remove from sort'
+        text: null,
+        textDefault: 'Remove from sort'
     },
     init(config) {
+        var _a;
         let dt = this.dt();
         let btn = new Button(dt, this)
-            .text(dt.i18n('columnControl.orderRemove', config.text))
+            .text((_a = config.text) !== null && _a !== void 0 ? _a : dt.i18n('columnControl.orderRemove', config.textDefault))
             .icon(config.icon)
             .className(config.className)
             .handler(() => {
-            // Remove the current column from the ordering array, then reorder the table
+            // Remove the current column from the ordering array, then
+            // reorder the table
             let order = dt.order();
-            let idx = order.findIndex((o) => o[0] === this.idx());
+            let idx = order.findIndex(o => o[0] === this.idx());
             order.splice(idx, 1);
             dt.order(order).draw();
         });
         dt.on('order', (e, s, order) => {
-            let found = order.some((o) => o.col === this.idx());
+            let found = order.some(o => o.col === this.idx());
             btn.enable(found);
         });
         btn.enable(false);
@@ -1217,7 +1238,8 @@ var orderStatus = {
         iconDesc: 'orderDesc',
         iconNone: 'orderNone',
         statusOnly: true,
-        text: 'Sort status'
+        text: null,
+        textDefault: 'Sort status'
     },
     extend(config) {
         return Object.assign(config, { extend: 'order' });
@@ -1228,23 +1250,26 @@ var reorder = {
     defaults: {
         className: 'reorder',
         icon: 'move',
-        text: 'Reorder columns'
+        text: null,
+        textDefault: 'Reorder columns'
     },
     init(config) {
+        var _a;
         let dt = this.dt();
         let btn = new Button(dt, this)
-            .text(dt.i18n('columnControl.reorder', config.text))
+            .text((_a = config.text) !== null && _a !== void 0 ? _a : dt.i18n('columnControl.reorder', config.textDefault))
             .icon(config.icon)
             .className(config.className);
-        // The event handling for this is done in ColReorder._addListener - no event
-        // handler needed here for click / drag
+        // The event handling for this is done in ColReorder._addListener - no
+        // event handler needed here for click / drag
         if (this.idx() === 0) {
             btn.enable(false);
         }
         dt.on('columns-reordered', (e, details) => {
             btn.enable(this.idx() > 0);
         });
-        // If ColReorder wasn't initialised on this DataTable, then we need to add it
+        // If ColReorder wasn't initialised on this DataTable, then we need to
+        // add it
         if (!dt.init().colReorder) {
             new DataTable.ColReorder(dt, {});
         }
@@ -1256,12 +1281,14 @@ var reorderLeft = {
     defaults: {
         className: 'reorderLeft',
         icon: 'moveLeft',
-        text: 'Move column left'
+        text: null,
+        textDefault: 'Move column left'
     },
     init(config) {
+        var _a;
         let dt = this.dt();
         let btn = new Button(dt, this)
-            .text(dt.i18n('columnControl.reorderLeft', config.text))
+            .text((_a = config.text) !== null && _a !== void 0 ? _a : dt.i18n('columnControl.reorderLeft', config.textDefault))
             .icon(config.icon)
             .className(config.className)
             .handler(() => {
@@ -1285,12 +1312,14 @@ var reorderRight = {
     defaults: {
         className: 'reorderRight',
         icon: 'moveRight',
-        text: 'Move column right'
+        text: null,
+        textDefault: 'Move column right'
     },
     init(config) {
+        var _a;
         let dt = this.dt();
         let btn = new Button(dt, this)
-            .text(dt.i18n('columnControl.reorderRight', config.text))
+            .text((_a = config.text) !== null && _a !== void 0 ? _a : dt.i18n('columnControl.reorderRight', config.textDefault))
             .icon(config.icon)
             .className(config.className)
             .handler(() => {
@@ -1333,9 +1362,7 @@ function rowGroupAdd$1(dt, dataSrc) {
  */
 function rowGroupApplied(dt) {
     let applied = dt.rowGroup().dataSrc();
-    return Array.isArray(applied)
-        ? applied
-        : [applied];
+    return Array.isArray(applied) ? applied : [applied];
 }
 /**
  * Remove all grouping
@@ -1366,12 +1393,14 @@ var rowGroup = {
         className: 'rowGroup',
         icon: 'groupTop',
         order: true,
-        text: 'Group rows'
+        text: null,
+        textDefault: 'Group rows'
     },
     init(config) {
+        var _a;
         let dt = this.dt();
         let btn = new Button(dt, this)
-            .text(dt.i18n('columnControl.rowGroup', config.text))
+            .text((_a = config.text) !== null && _a !== void 0 ? _a : dt.i18n('columnControl.rowGroup', config.textDefault))
             .icon(config.icon)
             .className(config.className)
             .handler(() => {
@@ -1405,12 +1434,14 @@ var rowGroupAdd = {
         className: 'rowGroupAdd',
         icon: 'groupAdd',
         order: true,
-        text: 'Add to grouping'
+        text: null,
+        textDefault: 'Add to grouping'
     },
     init(config) {
+        var _a;
         let dt = this.dt();
         let btn = new Button(dt, this)
-            .text(dt.i18n('columnControl.rowGroup', config.text))
+            .text((_a = config.text) !== null && _a !== void 0 ? _a : dt.i18n('columnControl.rowGroup', config.textDefault))
             .icon(config.icon)
             .className(config.className)
             .handler(() => {
@@ -1435,12 +1466,14 @@ var rowGroupClear = {
     defaults: {
         className: 'rowGroupClear',
         icon: 'groupClear',
-        text: 'Clear all grouping'
+        text: null,
+        textDefault: 'Clear all grouping'
     },
     init(config) {
+        var _a;
         let dt = this.dt();
         let btn = new Button(dt, this)
-            .text(dt.i18n('columnControl.rowGroup', config.text))
+            .text((_a = config.text) !== null && _a !== void 0 ? _a : dt.i18n('columnControl.rowGroup', config.textDefault))
             .icon(config.icon)
             .className(config.className)
             .handler(() => {
@@ -1462,12 +1495,14 @@ var rowGroupRemove = {
         className: 'rowGroupRemove',
         icon: 'groupRemove',
         order: true,
-        text: 'Remove from grouping'
+        text: null,
+        textDefault: 'Remove from grouping'
     },
     init(config) {
+        var _a;
         let dt = this.dt();
         let btn = new Button(dt, this)
-            .text(dt.i18n('columnControl.rowGroup', config.text))
+            .text((_a = config.text) !== null && _a !== void 0 ? _a : dt.i18n('columnControl.rowGroup', config.textDefault))
             .icon(config.icon)
             .className(config.className)
             .handler(() => {
@@ -2227,9 +2262,11 @@ var searchList = {
         orthogonal: 'display',
         search: true,
         select: true,
-        title: ''
+        title: null,
+        titleDefault: ''
     },
     init(config) {
+        var _a;
         let loadedValues = null;
         let dt = this.dt();
         // The search can be applied from a stored start at start up before the options are
@@ -2266,8 +2303,8 @@ var searchList = {
             select: config.select
         })
             .searchListener(dt)
-            .title(dt
-            .i18n('columnControl.searchList', config.title)
+            .title((_a = config.title) !== null && _a !== void 0 ? _a : dt
+            .i18n('columnControl.searchList', config.titleDefault)
             .replace('[title]', dt.column(this.idx()).title()))
             .handler((e, btn, btns, redraw) => {
             if (btn) {
@@ -2636,16 +2673,20 @@ var searchClear$1 = {
     defaults: {
         className: 'searchClear',
         icon: 'searchClear',
-        text: 'Clear Search'
+        text: null,
+        textDefault: 'Clear Search'
     },
     init(config) {
+        var _a;
         let dt = this.dt();
         let btn = new Button(dt, this)
-            .text(dt.i18n('columnControl.searchClear', config.text))
+            .text((_a = config.text) !== null && _a !== void 0 ? _a : dt.i18n('columnControl.searchClear', config.textDefault))
             .icon(config.icon)
             .className(config.className)
             .handler(() => {
-            dt.column(this.idx()).columnControl.searchClear().draw();
+            dt.column(this.idx()).columnControl
+                .searchClear()
+                .draw();
         })
             .enable(false);
         dt.on('draw', () => {
@@ -2674,17 +2715,20 @@ var searchDropdown = {
         placeholder: '',
         search: true,
         select: true,
-        text: 'Search',
-        title: '',
+        text: null,
+        textDefault: 'Search',
+        title: null,
+        titleDefault: '',
         titleAttr: ''
     },
     extend(config) {
+        var _a;
         let dt = this.dt();
         return {
             extend: 'dropdown',
             icon: 'search',
             iconActive: 'searchActive',
-            text: dt.i18n('columnControl.searchDropdown', config.text),
+            text: (_a = config.text) !== null && _a !== void 0 ? _a : dt.i18n('columnControl.searchDropdown', config.textDefault),
             content: [
                 Object.assign(config, {
                     extend: 'search'
@@ -2697,11 +2741,13 @@ var searchDropdown = {
 var spacer = {
     defaults: {
         className: 'dtcc-spacer',
-        text: ''
+        text: null,
+        textDefault: ''
     },
     init(config) {
+        var _a;
         let dt = this.dt();
-        let spacer = createElement('div', config.className, dt.i18n('columnControl.spacer', config.text));
+        let spacer = createElement('div', config.className, (_a = config.text) !== null && _a !== void 0 ? _a : dt.i18n('columnControl.spacer', config.textDefault));
         spacer.setAttribute('role', 'separator');
         return spacer;
     }

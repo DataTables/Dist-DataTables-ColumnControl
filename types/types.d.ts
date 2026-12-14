@@ -295,6 +295,11 @@ interface ISpacerConfig extends IContentConfig$1 {
     className: string;
     /** Element text (shown in dropdown) */
     text: string;
+    /**
+     * Button text default - if no button specific text, or language string for
+     * the button is given.
+     */
+    textDefault: string;
 }
 interface ISpacer extends Partial<ISpacerConfig> {
     extend: 'spacer';
@@ -360,6 +365,8 @@ interface ISearchListConfig extends IContentConfig$1 {
     select: boolean;
     /** Text shown above the search list. `[title]` will be replaced by the column title. */
     title: string;
+    /** Fallback for the title if nothing is given */
+    titleDefault: string;
 }
 interface ISearchList extends Partial<ISearchListConfig> {
     extend: 'searchList';
@@ -394,6 +401,11 @@ interface ISearchDateTime extends Partial<ISearchDateTimeConfig> {
 interface ISearchDropdownConfig extends ISearchListConfig {
     /** Button config */
     text: string;
+    /**
+     * Button text default - if no button specific text, or language string for
+     * the button is given.
+     */
+    textDefault: string;
 }
 interface ISearchDropdown extends Partial<ISearchDropdownConfig> {
     extend: 'searchDropdown';
@@ -406,6 +418,11 @@ interface ISearchClearConfig extends IContentConfig$1 {
     icon: string;
     /** Button text (shown in dropdown) */
     text: string;
+    /**
+     * Button text default - if no button specific text, or language string for
+     * the button is given.
+     */
+    textDefault: string;
 }
 interface ISearchClear extends Partial<ISearchClearConfig> {
     extend: 'searchClear';
@@ -426,6 +443,11 @@ interface IOrderRemoveConfig extends IContentConfig$1 {
     icon: string;
     /** Button text (shown in dropdown) */
     text: string;
+    /**
+     * Button text default - if no button specific text, or language string for
+     * the button is given.
+     */
+    textDefault: string;
 }
 interface IOrderRemove extends Partial<IOrderRemoveConfig> {
     extend: 'orderRemove';
@@ -438,6 +460,11 @@ interface IOrderDescConfig extends IContentConfig$1 {
     icon: string;
     /** Button text (shown in dropdown) */
     text: string;
+    /**
+     * Button text default - if no button specific text, or language string for
+     * the button is given.
+     */
+    textDefault: string;
 }
 interface IOrderDesc extends Partial<IOrderDescConfig> {
     extend: 'orderDesc';
@@ -462,6 +489,11 @@ interface IOrderAscConfig extends IContentConfig$1 {
     icon: string;
     /** Button text (shown in dropdown) */
     text: string;
+    /**
+     * Button text default - if no button specific text, or language string for
+     * the button is given.
+     */
+    textDefault: string;
 }
 interface IOrderAsc extends Partial<IOrderAscConfig> {
     extend: 'orderAsc';
@@ -474,6 +506,11 @@ interface IOrderAddDescConfig extends IContentConfig$1 {
     icon: string;
     /** Button text (shown in dropdown) */
     text: string;
+    /**
+     * Button text default - if no button specific text, or language string for
+     * the button is given.
+     */
+    textDefault: string;
 }
 interface IOrderAddDesc extends Partial<IOrderAddDescConfig> {
     extend: 'orderAddDesc';
@@ -486,6 +523,11 @@ interface IOrderAddAscConfig extends IContentConfig$1 {
     icon: string;
     /** Button text (shown in dropdown) */
     text: string;
+    /**
+     * Button text default - if no button specific text, or language string for
+     * the button is given.
+     */
+    textDefault: string;
 }
 interface IOrderAddAsc extends Partial<IOrderAddAscConfig> {
     extend: 'orderAddAsc';
@@ -503,7 +545,12 @@ interface IOrderConfig extends IContentConfig$1 {
     /** Don't add the click listener if enabled */
     statusOnly: boolean;
     /** Button text (shown in dropdowns) */
-    text: string;
+    text: string | null;
+    /**
+     * Button text default - if no button specific text, or language string for
+     * the button is given.
+     */
+    textDefault: string;
 }
 interface IOrder extends Partial<IOrderConfig> {
     extend: 'order';
@@ -516,6 +563,11 @@ interface IReorderRightConfig extends IContentConfig$1 {
     icon: string;
     /** Button text (shown in dropdown) */
     text: string;
+    /**
+     * Button text default - if no button specific text, or language string for
+     * the button is given.
+     */
+    textDefault: string;
 }
 interface IReorderRight extends Partial<IReorderRightConfig> {
     extend: 'reorderRight';
@@ -528,6 +580,11 @@ interface IReorderLeftConfig extends IContentConfig$1 {
     icon: string;
     /** Button text (shown in dropdown) */
     text: string;
+    /**
+     * Button text default - if no button specific text, or language string for
+     * the button is given.
+     */
+    textDefault: string;
 }
 interface IReorderLeft extends Partial<IReorderLeftConfig> {
     extend: 'reorderLeft';
@@ -540,6 +597,11 @@ interface IReorderConfig extends IContentConfig$1 {
     icon: string;
     /** Button text (shown in dropdown) */
     text: string;
+    /**
+     * Button text default - if no button specific text, or language string for
+     * the button is given.
+     */
+    textDefault: string;
 }
 interface IReorder extends Partial<IReorderConfig> {
     extend: 'reorder';
@@ -585,7 +647,12 @@ interface IDropdownConfig extends IContentConfig$1 {
     /** Icon name for icon to display while active */
     iconActive: string;
     /** Button text (shown in an existing dropdown, not at the top level) */
-    text: string;
+    text: string | null;
+    /**
+     * Button text default - if no button specific text, or language string for
+     * the button is given.
+     */
+    textDefault: string;
 }
 interface IDropdown extends Partial<IDropdownConfig> {
     extend: 'dropdown';
@@ -606,14 +673,21 @@ interface IColVisConfig extends IContentConfig$1 {
     select: boolean;
     /** Text shown above the column list */
     title: string;
+    /** Column list title if no specific text, or language string is given. */
+    titleDefault: string;
 }
 interface IColVis extends Partial<IColVisConfig> {
     extend: 'colVis';
 }
 
 interface IColVisDropdownConfig extends IColVisConfig {
-    /** Button config */
-    text: string;
+    /** Button text */
+    text: string | null;
+    /**
+     * Button default text if no button specific text is given, or language
+     * string
+     */
+    textDefault: string;
 }
 interface IColVisDropdown extends Partial<IColVisDropdownConfig> {
     extend: 'colVisDropdown';
@@ -632,6 +706,11 @@ interface IRowGroup extends IContentConfig$1 {
     order: boolean;
     /** Button text (shown in dropdown) */
     text: string;
+    /**
+     * Button text default - if no button specific text, or language string for
+     * the button is given.
+     */
+    textDefault: string;
 }
 
 interface IRowGroupAdd extends IContentConfig$1 {
@@ -643,6 +722,11 @@ interface IRowGroupAdd extends IContentConfig$1 {
     order: boolean;
     /** Button text (shown in dropdown) */
     text: string;
+    /**
+     * Button text default - if no button specific text, or language string for
+     * the button is given.
+     */
+    textDefault: string;
 }
 
 interface IRowGroupClear extends IContentConfig$1 {
@@ -652,6 +736,11 @@ interface IRowGroupClear extends IContentConfig$1 {
     icon: string;
     /** Button text (shown in dropdown) */
     text: string;
+    /**
+     * Button text default - if no button specific text, or language string for
+     * the button is given.
+     */
+    textDefault: string;
 }
 
 interface IRowGroupRemove extends IContentConfig$1 {
@@ -661,9 +750,14 @@ interface IRowGroupRemove extends IContentConfig$1 {
     icon: string;
     /** Button text (shown in dropdown) */
     text: string;
+    /**
+     * Button text default - if no button specific text, or language string for
+     * the button is given.
+     */
+    textDefault: string;
 }
 
-type IContentConfig = IColVis | IColVisDropdown | IDropdown | IInfo | IReorder | IReorderLeft | IReorderRight | IOrder | IOrderAddAsc | IOrderAddDesc | IOrderAsc | IOrderClear | IOrderDesc | IOrderRemove | IOrderStatus | IRowGroup | IRowGroupAdd | IRowGroupClear | IRowGroupRemove | ISearch$1 | ISearchClear | ISearchDropdown | ISearchDateTime | ISearchList | ISearchNumber | ISearchText | ISpacer | ITitle;
+type IContentConfig = Omit<IColVis, 'textDefault' | 'titleDefault'> | Omit<IColVisDropdown, 'textDefault'> | Omit<IDropdown, 'textDefault'> | Omit<IInfo, 'textDefault'> | Omit<IReorder, 'textDefault'> | Omit<IReorderLeft, 'textDefault'> | Omit<IReorderRight, 'textDefault'> | Omit<IOrder, 'textDefault'> | Omit<IOrderAddAsc, 'textDefault'> | Omit<IOrderAddDesc, 'textDefault'> | Omit<IOrderAsc, 'textDefault'> | Omit<IOrderClear, 'textDefault'> | Omit<IOrderDesc, 'textDefault'> | Omit<IOrderRemove, 'textDefault'> | Omit<IOrderStatus, 'textDefault'> | Omit<IRowGroup, 'textDefault'> | Omit<IRowGroupAdd, 'textDefault'> | Omit<IRowGroupClear, 'textDefault'> | Omit<IRowGroupRemove, 'textDefault'> | Omit<ISearch$1, 'textDefault'> | Omit<ISearchClear, 'textDefault'> | Omit<ISearchDropdown, 'textDefault'> | Omit<ISearchDateTime, 'textDefault'> | Omit<ISearchList, 'textDefault' | 'titleDefault'> | Omit<ISearchNumber, 'textDefault'> | Omit<ISearchText, 'textDefault'> | Omit<ISpacer, 'textDefault'> | Omit<ITitle, 'textDefault'>;
 declare const contentTypes: {
     colVis: IContentPlugin<IColVisConfig, {}>;
     colVisDropdown: IContentPlugin<IColVisDropdownConfig, {}>;
